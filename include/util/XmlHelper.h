@@ -101,11 +101,6 @@ namespace olu::util {
         static std::string xmlEncode(const std::string &input);
 
         /**
-         * Decodes string for XML format.
-         */
-        static std::string xmlDecode(const std::string &input);
-
-        /**
          * Parses a given string in the form of "<http://www.openstreetmap.org/wiki/Key:keyname>"
          * and returns the key name part.
          *
