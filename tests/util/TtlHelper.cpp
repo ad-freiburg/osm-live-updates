@@ -165,4 +165,17 @@ namespace olu::util {
             ASSERT_EQ(TtlHelper::parseId(subject), 1);
         }
     }
+
+    TEST(TtlHelper, hasRelevantObject) {
+        using osm::OsmObjectType;
+        for (const auto type : {OsmObjectType::NODE, OsmObjectType::WAY, OsmObjectType::RELATION}) {
+            ASSERT_TRUE(TtlHelper::hasRelevantObject("osm:tag", type));
+            ASSERT_TRUE(TtlHelper::hasRelevantObject("geo:hasGeometry", type));
+            ASSERT_TRUE(TtlHelper::hasRelevantObject("geo:hasCentroid", type));
+            ASSERT_FALSE(TtlHelper::hasRelevantObject("osmkey:name", type));
+        }
+        ASSERT_TRUE(TtlHelper::hasRelevantObject("osmway:member", OsmObjectType::WAY));
+        ASSERT_TRUE(TtlHelper::hasRelevantObject("osmrel:member", OsmObjectType::RELATION));
+        ASSERT_FALSE(TtlHelper::hasRelevantObject("osmway:member", OsmObjectType::NODE));
+    }
 }

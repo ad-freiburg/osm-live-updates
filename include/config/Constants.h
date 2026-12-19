@@ -256,6 +256,7 @@ namespace olu::config::constants {
     const static inline std::string NAME_TYPE = "type";
     const static inline std::string NAME_KEY = "key";
     const static inline std::string NAME_VALUE = "value";
+    const static inline std::string NAME_TAG = "tag";
     const static inline std::string NAME_URI = "uri";
     const static inline std::string NAME_LOCATION = "location";
     const static inline std::string NAME_TIMESTAMP = "timestamp";
@@ -303,7 +304,10 @@ namespace olu::config::constants {
     const static inline std::string PREFIXED_OSM2RDF_GEOM_NODE_ = MakePrefixedName(NAMESPACE_OSM2RDF_GEOM, NAME_OSM_NODE_);
 
     const static inline std::string PREFIXED_OSM_NODE = MakePrefixedName(NAMESPACE_OSM, NAME_NODE);
+    const static inline std::string PREFIXED_OSM_TAG = MakePrefixedName(NAMESPACE_OSM, NAME_TAG);
     const static inline std::string PREFIXED_OSM_KEY_TYPE = MakePrefixedName(NAMESPACE_OSM_KEY, NAME_TYPE);
+    const static inline std::string PREFIXED_OSM_KEY_KEY = MakePrefixedName(NAMESPACE_OSM_KEY, NAME_KEY);
+    const static inline std::string PREFIXED_OSM_KEY_VALUE = MakePrefixedName(NAMESPACE_OSM_KEY, NAME_VALUE);
     const static inline std::string PREFIXED_OSM_META_TIMESTAMP = MakePrefixedName(NAMESPACE_OSM_META, NAME_TIMESTAMP);
     const static inline std::string PREFIXED_OSM_META_VERSION = MakePrefixedName(NAMESPACE_OSM_META, NAME_VERSION);
     const static inline std::string PREFIXED_OSM_META_CHANGESET = MakePrefixedName(NAMESPACE_OSM_META, NAME_CHANGESET);
@@ -361,6 +365,15 @@ namespace olu::config::constants {
 
     const static inline std::vector PREFIXES_FOR_RELATION_DELETE_QUERY {
             PREFIX_DECL_OSM_REL, PREFIX_DECL_GEO};
+
+    const static inline std::vector PREFIXES_FOR_NODE_DELETE_TAG_QUERY {
+            PREFIX_DECL_OSM_NODE, PREFIX_DECL_OSM, PREFIX_DECL_OSM_KEY};
+
+    const static inline std::vector PREFIXES_FOR_WAY_DELETE_TAG_QUERY {
+            PREFIX_DECL_OSM_WAY, PREFIX_DECL_OSM, PREFIX_DECL_OSM_KEY};
+
+    const static inline std::vector PREFIXES_FOR_RELATION_DELETE_TAG_QUERY {
+            PREFIX_DECL_OSM_REL, PREFIX_DECL_OSM, PREFIX_DECL_OSM_KEY};
 
     const static inline std::vector PREFIXES_FOR_WAYS_REFERENCING_NODE {
             PREFIX_DECL_OSM_WAY, PREFIX_DECL_OSM_NODE};

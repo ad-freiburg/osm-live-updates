@@ -125,14 +125,17 @@ bool olu::util::TtlHelper::hasRelevantObject(const std::string& predicate,
                                              const osm::OsmObjectType & osmObject) {
     switch (osmObject) {
         case osm::OsmObjectType::NODE:
-            return predicate == cnst::PREFIXED_GEO_HAS_CENTROID ||
+            return predicate == cnst::PREFIXED_OSM_TAG ||
+                   predicate == cnst::PREFIXED_GEO_HAS_CENTROID ||
                    predicate == cnst::PREFIXED_GEO_HAS_GEOMETRY;
         case osm::OsmObjectType::WAY:
             return predicate == cnst::PREFIXED_WAY_MEMBER ||
+                   predicate == cnst::PREFIXED_OSM_TAG ||
                    predicate == cnst::PREFIXED_GEO_HAS_CENTROID ||
                    predicate == cnst::PREFIXED_GEO_HAS_GEOMETRY;
         case osm::OsmObjectType::RELATION:
             return predicate == cnst::PREFIXED_REL_MEMBER ||
+                   predicate == cnst::PREFIXED_OSM_TAG ||
                    predicate == cnst::PREFIXED_GEO_HAS_CENTROID ||
                    predicate == cnst::PREFIXED_GEO_HAS_GEOMETRY;
     }

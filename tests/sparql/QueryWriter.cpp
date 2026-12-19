@@ -256,6 +256,41 @@ namespace olu::sparql {
         }
     }
 
+    TEST(QueryWriter, writeDeleteOsmObjectTagQuery) {
+        {
+            const QueryWriter qw{config::Config()};
+            const std::string query = qw.writeDeleteOsmObjectTagQuery(osm::OsmObjectType::NODE, {1, 2});
+            ASSERT_EQ(
+                    "DELETE { "
+                    "?o osmkey:key ?key . "
+                    "?o osmkey:value ?tag_value . } "
+                    "WHERE { VALUES ?value { osmnode:1 osmnode:2 } "
+                    "?value osm:tag ?o . "
+                    "?o osmkey:key ?key . "
+                    "?o osmkey:value ?tag_value . "
+                    "}",
+                    query
+            );
+        }
+        {
+            config::Config config {};
+            config.graphUri = "https://example.org/a";
+            const QueryWriter qw{config};
+            const std::string query = qw.writeDeleteOsmObjectTagQuery(osm::OsmObjectType::WAY, {1, 2});
+            ASSERT_EQ(
+                    "DELETE { GRAPH <https://example.org/a> { "
+                    "?o osmkey:key ?key . "
+                    "?o osmkey:value ?tag_value . } } "
+                    "WHERE { GRAPH <https://example.org/a> { "
+                    "VALUES ?value { osmway:1 osmway:2 } "
+                    "?value osm:tag ?o . "
+                    "?o osmkey:key ?key . "
+                    "?o osmkey:value ?tag_value . } }",
+                    query
+            );
+        }
+    }
+
     TEST(QueryWriter, writeDeleteWayMemberQuery) {
         {
             const QueryWriter qw{config::Config()};

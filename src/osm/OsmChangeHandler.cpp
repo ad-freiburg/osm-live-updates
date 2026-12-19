@@ -456,6 +456,11 @@ void olu::osm::OsmChangeHandler::deleteNodesFromDatabase(osm2rdf::util::Progress
                     cnst::PREFIXES_FOR_NODE_DELETE_QUERY);
             }
 
+            // Tags whose key cannot be written as an IRI are linked via a blank node
+            runUpdateQuery(sparql::UpdateOperation::DELETE,
+                           _queryWriter.writeDeleteOsmObjectTagQuery(OsmObjectType::NODE, batch),
+                           cnst::PREFIXES_FOR_NODE_DELETE_TAG_QUERY);
+
             // Then delete the all triples for the nodes
             runUpdateQuery(sparql::UpdateOperation::DELETE,
                            _queryWriter.writeDeleteOsmObjectQuery(OsmObjectType::NODE, batch),
@@ -498,6 +503,11 @@ void olu::osm::OsmChangeHandler::deleteWaysFromDatabase(osm2rdf::util::ProgressB
             runUpdateQuery(sparql::UpdateOperation::DELETE,
                 _queryWriter.writeDeleteOsmObjectGeometryQuery(OsmObjectType::WAY, batch),
                 cnst::PREFIXES_FOR_WAY_DELETE_GEOMETRY_QUERY);
+
+            // Tags whose key cannot be written as an IRI are linked via a blank node
+            runUpdateQuery(sparql::UpdateOperation::DELETE,
+                           _queryWriter.writeDeleteOsmObjectTagQuery(OsmObjectType::WAY, batch),
+                           cnst::PREFIXES_FOR_WAY_DELETE_TAG_QUERY);
 
             // Then delete the all triples where the way is the subject
             runUpdateQuery(sparql::UpdateOperation::DELETE,
@@ -595,6 +605,11 @@ void olu::osm::OsmChangeHandler::deleteRelationsFromDatabase(osm2rdf::util::Prog
             runUpdateQuery(sparql::UpdateOperation::DELETE,
                 _queryWriter.writeDeleteOsmObjectGeometryQuery(OsmObjectType::RELATION, batch),
                 cnst::PREFIXES_FOR_RELATION_DELETE_GEOMETRY_QUERY);
+
+            // Tags whose key cannot be written as an IRI are linked via a blank node
+            runUpdateQuery(sparql::UpdateOperation::DELETE,
+                           _queryWriter.writeDeleteOsmObjectTagQuery(OsmObjectType::RELATION, batch),
+                           cnst::PREFIXES_FOR_RELATION_DELETE_TAG_QUERY);
 
             // Then delete the all triples where the relation is the subject
             runUpdateQuery(sparql::UpdateOperation::DELETE,
