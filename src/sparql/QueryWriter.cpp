@@ -65,6 +65,27 @@ std::string olu::sparql::QueryWriter::writeDeleteOsmObjectQuery(const osm::OsmOb
 }
 
 // _________________________________________________________________________________________________
+std::string olu::sparql::QueryWriter::writeDeleteOsmObjectTagQuery(const osm::OsmObjectType &type,
+                                                                   const std::set<id_t> &ids) const {
+    const std::string tagValueVar = "?tag_value";
+    std::ostringstream oss;
+    oss << "DELETE { ";
+    oss << wrapWithGraphOptional(
+            getTripleClause("?o", cnst::PREFIXED_OSM_KEY_KEY, cnst::QUERY_VAR_KEY) +
+            getTripleClause("?o", cnst::PREFIXED_OSM_KEY_VALUE, tagValueVar)
+    );
+    oss << "} WHERE { ";
+    oss << wrapWithGraphOptional(
+            getValuesClause(getOsmNamespace(type), ids) +
+            getTripleClause(cnst::QUERY_VAR_VAL, cnst::PREFIXED_OSM_TAG, "?o") +
+            getTripleClause("?o", cnst::PREFIXED_OSM_KEY_KEY, cnst::QUERY_VAR_KEY) +
+            getTripleClause("?o", cnst::PREFIXED_OSM_KEY_VALUE, tagValueVar)
+    );
+    oss << "}";
+    return oss.str();
+}
+
+// _________________________________________________________________________________________________
 std::string
 olu::sparql::QueryWriter::writeDeleteOsmObjectGeometryQuery(const osm::OsmObjectType &type,
                                                             const std::set<id_t> &ids) const {

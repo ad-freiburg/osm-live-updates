@@ -48,6 +48,13 @@ namespace olu::sparql {
          */
         [[nodiscard]] std::string
         writeDeleteOsmObjectQuery(const osm::OsmObjectType &type, const std::set<id_t> &ids) const;
+        /**
+         * @returns A SPARQL query that deletes the key and the value of the tags that osm2rdf
+         * links to an osm object via `osm:tag` and a blank node, because their key cannot be
+         * written as an IRI.
+         */
+        [[nodiscard]] std::string
+        writeDeleteOsmObjectTagQuery(const osm::OsmObjectType &type, const std::set<id_t> &ids) const;
         [[nodiscard]] std::string
         writeDeleteOsmObjectGeometryQuery(const osm::OsmObjectType & osmObjectType, const std::set<id_t> &ids) const;
         [[nodiscard]] std::string
