@@ -34,7 +34,6 @@
 #include "osm/OsmDataFetcherSparql.h"
 #include "osm/OsmFileHelper.h"
 #include "sparql/QueryWriter.h"
-#include "util/XmlHelper.h"
 #include "util/TtlHelper.h"
 #include "util/BatchHelper.h"
 #include "util/Logger.h"
@@ -804,7 +803,7 @@ std::vector<olu::triple_t> olu::osm::OsmChangeHandler::filterRelevantTriples() c
 
         // Check if there is currently a link set
         if (!currentLink.empty() && currentLink == subject) {
-            relevantTriples.emplace_back(subject, predicate, util::XmlHelper::xmlDecode(object));
+            relevantTriples.emplace_back(subject, predicate, object);
             continue;
         }
 
@@ -840,7 +839,7 @@ void olu::osm::OsmChangeHandler::filterNodeTriple(const triple_t &nodeTriple,
     const auto nodeId =util::TtlHelper::parseId(subject);
 
     if (nodesToInsert.contains(nodeId)) {
-        relevantTriples.emplace_back(subject, predicate, util::XmlHelper::xmlDecode(object));
+        relevantTriples.emplace_back(subject, predicate, object);
 
         if (util::TtlHelper::hasRelevantObject(predicate, OsmObjectType::NODE)) {
             currentLink = object;
@@ -857,7 +856,7 @@ void olu::osm::OsmChangeHandler::filterWayTriple(const triple_t &wayTriple,
     const auto wayId = util::TtlHelper::parseId(subject);
 
     if (waysToInsert.contains(wayId)) {
-        relevantTriples.emplace_back(subject, predicate, util::XmlHelper::xmlDecode(object));
+        relevantTriples.emplace_back(subject, predicate, object);
 
         // Check if the object links to a relevant triple for the geometry of the
         // relation
@@ -872,7 +871,7 @@ void olu::osm::OsmChangeHandler::filterWayTriple(const triple_t &wayTriple,
     // _waysToUpdateGeometry set.
     if (_waysToUpdateGeometry.contains(wayId)) {
         if (util::TtlHelper::isGeometryPredicate(predicate, OsmObjectType::WAY)) {
-            relevantTriples.emplace_back(subject, predicate, util::XmlHelper::xmlDecode(object));
+            relevantTriples.emplace_back(subject, predicate, object);
         }
 
         // Check if the object links to a relevant triple for the geometry of the
@@ -892,7 +891,7 @@ void olu::osm::OsmChangeHandler::filterRelationTriple(const triple_t &relationTr
     const auto relId = util::TtlHelper::parseId(subject);
 
     if (relationsToInsert.contains(relId)) {
-        relevantTriples.emplace_back(subject, predicate, util::XmlHelper::xmlDecode(object));
+        relevantTriples.emplace_back(subject, predicate, object);
 
         // (For example, "osmrel:member" links to the object which describes
         // the member)
@@ -905,7 +904,7 @@ void olu::osm::OsmChangeHandler::filterRelationTriple(const triple_t &relationTr
     // in the _relationsToUpdateGeometry set.
     if (_relationsToUpdateGeometry.contains(relId)) {
         if (util::TtlHelper::isGeometryPredicate(predicate, OsmObjectType::RELATION)) {
-            relevantTriples.emplace_back(subject, predicate, util::XmlHelper::xmlDecode(object));
+            relevantTriples.emplace_back(subject, predicate, object);
         }
 
         // Check if the object links to a relevant triple for the geometry of the
