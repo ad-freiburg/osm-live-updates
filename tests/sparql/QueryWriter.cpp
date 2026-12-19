@@ -256,6 +256,8 @@ namespace olu::sparql {
         }
     }
 
+    // Test the query that deletes the key and the value of the tags linked via a blank node,
+    // without and with a named graph.
     TEST(QueryWriter, writeDeleteOsmObjectTagQuery) {
         {
             const QueryWriter qw{config::Config()};

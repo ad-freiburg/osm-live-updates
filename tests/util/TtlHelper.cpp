@@ -166,6 +166,8 @@ namespace olu::util {
         }
     }
 
+    // Test that `osm:tag` links to a relevant object for all three types, like the geometry,
+    // the centroid, and the members of ways and relations.
     TEST(TtlHelper, hasRelevantObject) {
         using osm::OsmObjectType;
         for (const auto type : {OsmObjectType::NODE, OsmObjectType::WAY, OsmObjectType::RELATION}) {

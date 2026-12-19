@@ -455,7 +455,9 @@ void olu::osm::OsmChangeHandler::deleteNodesFromDatabase(osm2rdf::util::Progress
                     cnst::PREFIXES_FOR_NODE_DELETE_QUERY);
             }
 
-            // Tags whose key cannot be written as an IRI are linked via a blank node
+            // Delete the key and the value of the tags that are linked via a blank node (tags
+            // whose key cannot be written as an IRI). The query below deletes the link, so this
+            // has to come first
             runUpdateQuery(sparql::UpdateOperation::DELETE,
                            _queryWriter.writeDeleteOsmObjectTagQuery(OsmObjectType::NODE, batch),
                            cnst::PREFIXES_FOR_NODE_DELETE_TAG_QUERY);
@@ -503,7 +505,9 @@ void olu::osm::OsmChangeHandler::deleteWaysFromDatabase(osm2rdf::util::ProgressB
                 _queryWriter.writeDeleteOsmObjectGeometryQuery(OsmObjectType::WAY, batch),
                 cnst::PREFIXES_FOR_WAY_DELETE_GEOMETRY_QUERY);
 
-            // Tags whose key cannot be written as an IRI are linked via a blank node
+            // Delete the key and the value of the tags that are linked via a blank node (tags
+            // whose key cannot be written as an IRI). The query below deletes the link, so this
+            // has to come first
             runUpdateQuery(sparql::UpdateOperation::DELETE,
                            _queryWriter.writeDeleteOsmObjectTagQuery(OsmObjectType::WAY, batch),
                            cnst::PREFIXES_FOR_WAY_DELETE_TAG_QUERY);
@@ -605,7 +609,9 @@ void olu::osm::OsmChangeHandler::deleteRelationsFromDatabase(osm2rdf::util::Prog
                 _queryWriter.writeDeleteOsmObjectGeometryQuery(OsmObjectType::RELATION, batch),
                 cnst::PREFIXES_FOR_RELATION_DELETE_GEOMETRY_QUERY);
 
-            // Tags whose key cannot be written as an IRI are linked via a blank node
+            // Delete the key and the value of the tags that are linked via a blank node (tags
+            // whose key cannot be written as an IRI). The query below deletes the link, so this
+            // has to come first
             runUpdateQuery(sparql::UpdateOperation::DELETE,
                            _queryWriter.writeDeleteOsmObjectTagQuery(OsmObjectType::RELATION, batch),
                            cnst::PREFIXES_FOR_RELATION_DELETE_TAG_QUERY);
