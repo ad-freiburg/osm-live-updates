@@ -91,19 +91,9 @@ namespace olu::util {
                                             const osm::relation_members_t &members);
 
         /**
-         * @return True, if the given string has an XML encoded character in it
-         */
-        static bool isXmlEncoded(const std::string &input);
-
-        /**
          * Encodes string for XML format.
          */
         static std::string xmlEncode(const std::string &input);
-
-        /**
-         * Decodes string for XML format.
-         */
-        static std::string xmlDecode(const std::string &input);
 
         /**
          * Parses a given string in the form of "<http://www.openstreetmap.org/wiki/Key:keyname>"

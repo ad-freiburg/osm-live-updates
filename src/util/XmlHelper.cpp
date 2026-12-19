@@ -19,7 +19,6 @@
 #include "util/XmlHelper.h"
 
 #include <string>
-#include <regex>
 
 #include "config/Constants.h"
 
@@ -106,12 +105,6 @@ return result;
 }
 
 // _________________________________________________________________________________________________
-bool olu::util::XmlHelper::isXmlEncoded(const std::string &input) {
-    const std::regex xmlEntityRegex("&(amp|lt|gt|quot|apos|#xA|#xD|#x9);");
-    return std::regex_search(input, xmlEntityRegex);
-}
-
-// _________________________________________________________________________________________________
 std::string olu::util::XmlHelper::xmlEncode(const std::string &input) {
     std::stringstream ss;
 
@@ -130,52 +123,6 @@ std::string olu::util::XmlHelper::xmlEncode(const std::string &input) {
     }
 
     return ss.str();
-}
-
-// _________________________________________________________________________________________________
-std::string olu::util::XmlHelper::xmlDecode(const std::string &input) {
-    std::string output;
-    std::string::size_type pos = 0, prev_pos = 0;
-
-    while ((pos = input.find('&', prev_pos)) != std::string::npos) {
-        output.append(input, prev_pos, pos - prev_pos);
-
-        if (input.compare(pos, 5, "&amp;") == 0) {
-            output.push_back('&');
-            pos += 5;
-        } else if (input.compare(pos, 4, "&lt;") == 0) {
-            output.push_back('<');
-            pos += 4;
-        } else if (input.compare(pos, 4, "&gt;") == 0) {
-            output.push_back('>');
-            pos += 4;
-        } else if (input.compare(pos, 6, "&quot;") == 0) {
-            output.push_back('\\');
-            output.push_back('\"');
-            pos += 6;
-        } else if (input.compare(pos, 6, "&apos;") == 0) {
-            output.push_back('\\');
-            output.push_back('\'');
-            pos += 6;
-        } else if (input.compare(pos, 5, "&#xA;") == 0) {
-            output.push_back('\n');
-            pos += 5;
-        } else if (input.compare(pos, 5, "&#xD;") == 0) {
-            output.push_back('\r');
-            pos += 5;
-        } else if (input.compare(pos, 5, "&#x9;") == 0) {
-            output.push_back('\t');
-            pos += 5;
-        } else {
-            output.push_back('&');
-            pos++;
-        }
-
-        prev_pos = pos;
-    }
-
-    output.append(input, prev_pos, std::string::npos);
-    return output;
 }
 
 // _________________________________________________________________________________________________
