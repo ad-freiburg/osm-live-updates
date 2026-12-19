@@ -19,7 +19,6 @@
 #include "util/XmlHelper.h"
 
 #include <string>
-#include <regex>
 
 #include "config/Constants.h"
 
@@ -103,12 +102,6 @@ std::string olu::util::XmlHelper::getRelationDummy(const id_t &relationId,
     result.append("</relation>");
 
 return result;
-}
-
-// _________________________________________________________________________________________________
-bool olu::util::XmlHelper::isXmlEncoded(const std::string &input) {
-    const std::regex xmlEntityRegex("&(amp|lt|gt|quot|apos|#xA|#xD|#x9);");
-    return std::regex_search(input, xmlEntityRegex);
 }
 
 // _________________________________________________________________________________________________
